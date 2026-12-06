@@ -1,0 +1,7 @@
+Amount of lines: 0
+Amount of words: 0, different words: 0
+Amount with software symbols: 0
+Largest word: 
+The most repeat word: , 0 times
+
+Time processing: 2026-12-06 10:07

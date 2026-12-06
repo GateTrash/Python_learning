@@ -1,14 +1,33 @@
 from pathlib import Path
-file_path = Path("/Users/a0000/Developer/Git_Repositories/Python_learning/Python/Work_with_Files/files/Article.txt")
-directory = Path("test")
-directory.mkdir(parents=True, exist_ok=True)
-try:
-    if directory.dir():
-        print(f"{directory} this directory")
-except:
-    print(f"Error; {directory} This isn't directory")
-if file_path.exists():
-    if file_path.is_file: print("this is file")
-    print(f"{file_path}file found!")
-else: print(f"{file_path}File not found")
-    
+project = Path("Work_with_files/Pathlib_learning")
+def file_info(path: Path):
+    if not path.exists():
+        print("file doesn't exist")
+        return
+    if not path.is_file():
+        print("The passed item is not a file")
+        return
+    if path.absolute(): print("the path is absolute!")
+    else: print("the path isn't absolute")
+
+    print(f"File: {path.name}")
+    print(f"name file: {path.stem}")
+    print(f"file extention: {path.suffix}")
+    print(f"Parent folder: {path.parent}")
+    print(path.resolve().parent)
+
+def create_project_structure(project_name: str, base_dir: Path):
+    if not base_dir.exists():
+        print("directory doesn't exist") 
+        return                                                  
+    PROJECT_DIR = base_dir / project_name
+    logs = PROJECT_DIR / "Logs"
+    config = PROJECT_DIR / "Config"
+    data_input = PROJECT_DIR / "Data" / "input"
+    data_output = PROJECT_DIR / "Data" / "output"
+
+    logs.mkdir(exist_ok=True, parents=True)
+    config.mkdir(exist_ok=True, parents=True)
+    data_input.mkdir(exist_ok=True, parents=True)
+    data_output.mkdir(exist_ok=True, parents=True)
+create_project_structure("Article", project)
