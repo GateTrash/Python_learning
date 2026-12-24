@@ -16,7 +16,7 @@ def main():
     print("Welcome in notes manager!")
     while True:
         if len(all_notes) > 0:
-            selected_note = select_note()
+            selected_note = select_note(all_notes, NOTES_DIR)
             if selected_note == "/q":
                 return
             print(f"selected note: '{selected_note}'")
@@ -187,7 +187,7 @@ def search_mode(all_notes: list, NOTES_DIR: Path):
             print("unknow command, try again")
 
 
-def delete_mode():
+def delete_mode(selected_note: str, NOTES_DIR: Path):
     while True:
         is_sure = input("Are you sure? yes - 'y'; no - 'n'").lower()
 
@@ -204,7 +204,7 @@ def delete_mode():
 #----------------------------------------------------
 # select functions:
 
-def select_note():
+def select_note(all_notes: list, NOTES_DIR: Path):
     while True:
         all_notes.clear()
         for file in NOTES_DIR.glob("*.txt"):
@@ -227,8 +227,7 @@ def select_note():
             search_mode()
 
         elif note_selected == "/c":
-            new_note = input("name new note: ").lower()
-            create_note(new_note)
+            create_note()
 
         elif note_selected == "/q":
             return note_selected
@@ -269,20 +268,23 @@ def update_notes_list(notes_list: list):
             notes_list.append(file.stem)
 
 
-def create_note(name: str):
-    title = "/tl "
-    text = "/txt "
-    title += input("Enter the title note:\n")
-    text += input("Enter the text: \n")
-
-    with open((NOTES_DIR / (name.lower() + ".txt")), "w", encoding="utf-8") as file:
-        date_now = datetime.now().strftime("%Y-%m-%d")
-        file.write(f"{unique_number()}\n")
-        file.write(f"{title}\n")
-        file.write(f"{text}\n")
-        file.write("/dt " + date_now)
-    
+def create_note():
+    try:
+        name = input("Enter name: ")
+        with open((NOTES_DIR / (name.lower() + ".txt")), "x", encoding="utf-8") as file:
+            title = "/tl "
+            text = "/txt "
+            title += input("Enter the title note:\n")
+            text += input("Enter the text: \n")
+            date_now = datetime.now().strftime("%Y-%m-%d")
+            #file.write(f"{unique_number()}\n")
+            file.write(f"{title}\n")
+            file.write(f"{text}\n")
+            file.write("/dt " + date_now)
+    except FileExistsError: 
+        print("Cannot create exissts note")
+        input("Press any key to continue")
 #--------------------------------------------------------
-
+# main code:
 if __name__ == "__main__":
     main()
